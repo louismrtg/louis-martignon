@@ -1,13 +1,11 @@
-/* Fichier: style.css */
 
-/* --- LAYOUT & NAVIGATION --- */
 .header {
     width: 100%;
     position: fixed;
     top: 0;
     left: 0;
     z-index: 1000;
-    /* Glassmorphism pour l'en-tête */
+
     background: rgba(21, 5, 51, 0.4);
     backdrop-filter: var(--glass-blur);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -69,7 +67,7 @@
 }
 
 
-/* --- HERO SECTION --- */
+
 .hero-section {
     max-width: 900px;
     opacity: 0;
@@ -84,7 +82,7 @@
 }
 
 .glass-card {
-    /* Glassmorphism Card */
+ 
     background: rgba(4, 0, 16, 0.7);
     backdrop-filter: var(--glass-blur);
     border-radius: 25px;
@@ -108,9 +106,9 @@
     margin-bottom: 10px;
     overflow: hidden; 
     white-space: nowrap; 
-    border-right: 3px solid var(--color-secondary); /* Effet curseur clignotant */
+    border-right: 3px solid var(--color-secondary); 
     padding-right: 5px;
-    height: 70px; /* Assure que la ligne est stable pendant l'animation */
+    height: 70px; 
 }
 
 .blink {
@@ -139,7 +137,6 @@
 }
 
 
-/* --- BOUTONS (Neumorphism Subtil + Néon) --- */
 .btn {
     padding: 14px 30px;
     border-radius: 12px;
@@ -154,7 +151,7 @@
 }
 
 .btn-primary {
-    /* Bouton principal (Violet/Primaire) */
+
     background: var(--color-primary);
     color: var(--color-text-light);
     box-shadow: 0 0 15px rgba(125, 38, 205, 0.6);
@@ -166,7 +163,7 @@
 }
 
 .btn-secondary {
-    /* Bouton secondaire (Néon/Cyan) */
+
     background: transparent;
     color: var(--color-secondary);
     border: 2px solid var(--color-secondary);
@@ -180,7 +177,6 @@
 }
 
 
-/* --- FOOTER --- */
 .footer {
     padding: 20px 40px;
     margin-top: auto;
@@ -215,17 +211,16 @@
     color: var(--color-primary);
 }
 
-/* --- ANIMATIONS GLOBALES --- */
 @keyframes neonBlink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.5; }
 }
 
-/* RESPONSIVE DESIGN (Mobile First) */
+
 @media (max-width: 768px) {
     main { padding: 60px 20px; }
     .nav { padding: 10px 20px; }
-    /* Masquer les liens nav sur mobile pour une approche simplifiée, souvent remplacé par un menu hamburger */
+
     .nav-links { display: none; } 
     .glass-card { padding: 40px 20px; }
     .main-title { font-size: 36px; height: 45px; }
