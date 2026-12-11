@@ -12,8 +12,8 @@
     <style>
         :root {
             --bg-dark: #070014;
-            --purple-neon: #a020f0; /* Violet Néon */
-            --cyan-accent: #00ffff; /* Cyan pur */
+            --purple-neon: #a020f0;
+            --cyan-accent: #00ffff;
             --glow-1: rgba(160, 32, 240, 0.4);
             --glow-2: rgba(0, 255, 255, 0.2);
             --card-bg: rgba(13, 0, 32, 0.85);
@@ -35,11 +35,10 @@
             justify-content: center;
             align-items: center;
             position: relative;
-            overflow: hidden; /* Pour contenir les particules d'arrière-plan */
+            overflow: hidden;
             line-height: 1.5;
         }
 
-        /* Effet de grille d'arrière-plan */
         body::before {
             content: '';
             position: absolute;
@@ -56,7 +55,6 @@
             to { background-position: 50px 50px; }
         }
 
-        /* --- CONTENEUR PRINCIPAL --- */
         .container {
             z-index: 10;
             text-align: center;
@@ -79,7 +77,6 @@
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
 
-        /* --- TYPOGRAPHIE --- */
         h1 {
             font-family: 'Oswald', sans-serif;
             font-size: 60px;
@@ -103,7 +100,6 @@
             margin-bottom: 40px;
         }
 
-        /* --- COMPTE À REBOURS --- */
         .countdown {
             display: flex;
             justify-content: center;
@@ -140,7 +136,6 @@
             margin-top: 5px;
         }
 
-        /* --- BOUTON DE CONTACT --- */
         .btn-contact {
             display: inline-block;
             padding: 12px 28px;
@@ -161,7 +156,6 @@
             transform: scale(1.05);
         }
 
-        /* --- SÉLECTEUR DE LANGUES (L'élément Pro) --- */
         .language-selector {
             position: absolute;
             top: 25px;
@@ -175,7 +169,7 @@
             padding: 8px 15px;
             border-radius: 10px;
             border: 1px solid var(--purple-neon);
-            appearance: none; /* Cache le style natif du select */
+            appearance: none;
             cursor: pointer;
             transition: border-color 0.3s;
             font-family: 'Roboto Mono', monospace;
@@ -185,7 +179,6 @@
             border-color: var(--cyan-accent);
         }
 
-        /* --- FOOTER ÉLÉGANT --- */
         footer {
             position: fixed;
             bottom: 0;
@@ -199,7 +192,6 @@
             z-index: 10;
         }
 
-        /* Responsive Design */
         @media (max-width: 600px) {
             .card { padding: 40px 20px; }
             h1 { font-size: 40px; }
@@ -248,44 +240,36 @@
 </footer>
 
 <script>
-    // --- 1. FONCTION DE TRADUCTION MULTILINGUE ---
     const langData = {
-        fr: { /* Déjà inclus via data-* attributes */ },
+        fr: {  },
         en: {},
         es: {}
     };
 
     function translatePage(lang) {
-        // Sélectionne tous les éléments qui ont des attributs de traduction (data-fr, data-en, etc.)
         const elements = document.querySelectorAll('[data-fr], [data-en], [data-es]');
         
         elements.forEach(el => {
             const translationKey = `data-${lang}`;
             
-            // Vérifie si la traduction existe pour la langue sélectionnée
             if (el.hasAttribute(translationKey)) {
                 el.textContent = el.getAttribute(translationKey);
             }
             
-            // Cas spécial pour les boutons/liens
             if (el.tagName === 'A' && el.classList.contains('btn-contact')) {
                 el.textContent = el.getAttribute(translationKey);
             }
         });
         
-        // Change l'attribut lang de la balise HTML pour l'accessibilité
         document.documentElement.lang = lang;
     }
 
-    // Écouteur d'événement pour le changement de langue
     document.getElementById('lang-select').addEventListener('change', (event) => {
         translatePage(event.target.value);
     });
 
-    // --- 2. COMPTE À REBOURS ET ANNÉE DYNAMIQUE ---
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Cible du compte à rebours (Ex: 13 Dec 2025 14:00:00)
     const countdownTarget = new Date('2025-12-13T14:00:00');
     
     function updateCountdown() {
@@ -297,22 +281,18 @@
         const mins = Math.floor((diff % 3600000) / 60000);
         const secs = Math.floor((diff % 60000) / 1000);
 
-        // Ajout des zéros devant (padding)
         document.getElementById('pill1').textContent = String(days).padStart(2, '0');
         document.getElementById('pill2').textContent = String(hours).padStart(2, '0');
         document.getElementById('pill3').textContent = String(mins).padStart(2, '0');
         document.getElementById('pill4').textContent = String(secs).padStart(2, '0');
         
         if (diff === 0) {
-            // Optionnel: Arrêter le compte à rebours ou changer le message
         }
     }
     
-    // Initialisation
     setInterval(updateCountdown, 1000); 
     updateCountdown();
 
-    // Initialise la traduction au chargement (assure que le contenu est en 'fr')
     translatePage('fr'); 
 </script>
 </body>
